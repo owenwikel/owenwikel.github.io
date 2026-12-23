@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Built from content.yml by build.py. Edit content.yml, not this file. -->
 <html lang="en">
 
 <head>
@@ -11,18 +12,19 @@
   <meta property="og:title" content="Owen Wikel">
   <meta property="og:description" content="Machine learning projects, experience and resume.">
   <meta property="og:url" content="https://owenwikel.github.io/">
-  <meta property="og:image" content="https://owenwikel.github.io/images/share.png">
+  <meta property="og:image" content="https://owenwikel.github.io/images/share.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#0c1a30">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header wrap">
-    <a class="site-name" href="#main">Owen Wikel</a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
@@ -36,19 +38,72 @@
     <!-- Intro -->
     <section class="hero wrap">
       <div class="hero-text">
-        <h1>I build models that know what a person should double-check.</h1>
-        <div class="intro">
-          <img src="images/owen.jpg" width="600" height="600" alt="Owen Wikel in a gray plaid suit and navy tie">
-          <p>I'm Owen, a Virginia Tech student in computational modeling and data analytics, graduating May 2028. I'm looking for a Summer 2027 internship in software or machine learning engineering.</p>
-        </div>
+        <h1>Owen Wikel</h1>
+        <p class="intro">I&#39;m a Virginia Tech student in computational modeling and data analytics, graduating May 2028. I&#39;m looking for a Summer 2027 internship in software or machine learning engineering.</p>
         <p class="actions">
           <a class="button" href="mailto:wikelogw@gmail.com">Email me</a>
           <a href="Owen_Wikel_Resume.pdf">Read my resume</a>
           <a href="https://www.linkedin.com/in/owenwikel">LinkedIn</a>
         </p>
       </div>
+      <img class="portrait" src="images/owen.jpg?v=2" width="900" height="1080" alt="Owen Wikel in a gray-blue plaid suit and open white collar">
+    </section>
 
-      <!-- Interactive figure. Counts come from damage-triage/docs/test_results.md -->
+    <!-- Projects -->
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+
+      <article class="project reveal" id="flight-delay">
+        <div class="project-text">
+          <h3>Flight Delay Analytics Pipeline</h3>
+          <p>Predicts whether a U.S. flight will land more than 15 minutes late, using only what is known before departure.</p>
+          <ul>
+            <li>Loaded 7 million flights into a DuckDB star schema and wrote the SQL behind delay rates by airline, season and route.</li>
+            <li>Compared logistic regression with gradient boosting on time-ordered folds. Gradient boosting won all five.</li>
+            <li>Joined hourly NOAA weather to 4.4 million flights across time zones and daylight saving time.</li>
+            <li>Served the model through a FastAPI endpoint in Docker, with pytest tests run on every push.</li>
+          </ul>
+          <p class="stack">Python, SQL, DuckDB, pandas, scikit-learn, FastAPI, Docker, pytest</p>
+          <p><a href="https://github.com/owenwikel/Flight-Delay-Analytics-Pipeline">Flight Delay code on GitHub</a></p>
+        </div>
+        <figure class="bars">
+          <p class="figure-title">Flights that landed late</p>
+          <dl>
+            <div><dt>The 10% the model flagged as riskiest</dt><dd><span class="bar flagged" style="width:52.2%"></span>52%</dd></div>
+            <div><dt>All flights</dt><dd><span class="bar" style="width:26.3%"></span>26%</dd></div>
+          </dl>
+          <figcaption>June and July 2026: 1.2 million flights the model never trained on, scored once.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project reveal" id="damage-triage">
+        <div class="project-text">
+          <h3>Damage Triage</h3>
+          <p>Compares satellite images from before and after a disaster, then ranks which buildings a person should inspect.</p>
+          <ul>
+            <li>Trained an ensemble of three ResNet-18 models on the xBD dataset.</li>
+            <li>Cut missed damage from 44% to 27% with a person checking 20% of buildings. Checking at random gets to 35%.</li>
+            <li>Committed the test protocol before opening the test set, then ran the test once.</li>
+            <li>Measured label noise and reported bootstrap confidence intervals for each disaster.</li>
+          </ul>
+          <p class="stack">Python, PyTorch, ResNet-18</p>
+          <p><a href="https://github.com/owenwikel/damage-triage">Damage Triage code and full results on GitHub</a></p>
+          <figure class="satellite" id="satellite">
+            <div class="compare">
+              <img src="images/palu-before.jpg" width="524" height="524" alt="Satellite image of warehouses and dense housing in Palu before the 2018 tsunami">
+              <img class="after" src="images/palu-after.jpg" width="524" height="524" alt="The same area after the tsunami, with each building outlined in the color of the model's damage prediction">
+              <input type="range" min="0" max="100" value="50" aria-label="Slide between the before image and the after image with predictions">
+              <span class="tag">Before</span><span class="tag tag-after">After, with predictions</span>
+            </div>
+            <ul class="key">
+              <li><span class="swatch none"></span>No damage</li>
+              <li><span class="swatch major"></span>Major damage</li>
+              <li><span class="swatch destroyed"></span>Destroyed</li>
+              <li><span class="swatch review"></span>Send to a person</li>
+            </ul>
+            <figcaption>Palu, Indonesia, 2018. Development example, not from the final test. Imagery from the <a href="https://xview2.org">xBD dataset</a>.</figcaption>
+          </figure>
+        </div>
       <figure class="triage" id="triage">
         <p class="triage-title">Out of every 100 damaged buildings, how many get missed?</p>
         <svg viewBox="0 0 530 520" role="img" aria-labelledby="triage-result">
@@ -155,7 +210,7 @@
             <path d="M484 481h35v17h-19v11h-16z"/>
           </g>
         </svg>
-        <p class="triage-result" id="triage-result" aria-live="polite"><strong>27 missed</strong> when a person checks 20% of buildings, starting with the model's shakiest “no damage” calls.</p>
+        <p class="triage-result" id="triage-result" ><strong><span>27</span> missed</strong> when a person checks 20% of buildings, starting with the model's shakiest “no damage” calls.</p>
         <ul class="key">
           <li><span class="swatch"></span>Found by the model</li>
           <li><span class="swatch caught"></span>Caught by a person</li>
@@ -175,66 +230,11 @@
             <label><input type="radio" name="picker" value="random"><span>Chance</span></label>
           </fieldset>
         </form>
-        <figcaption>Results from <a href="#damage-triage">Damage Triage</a> on two disasters held out from training. The street layout is illustrative.</figcaption>
+        <figcaption>Test results on two disasters held out from training. The street layout is illustrative.</figcaption>
       </figure>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="wrap">
-      <h2>Projects</h2>
-
-      <article class="project" id="flight-delay">
-        <div class="project-text">
-          <h3>Flight Delay Analytics Pipeline</h3>
-          <p>Predicts whether a U.S. flight will land more than 15 minutes late, using only what is known before departure.</p>
-          <ul>
-            <li>Loaded 7 million flights into a DuckDB star schema and wrote the SQL behind delay rates by airline, season and route.</li>
-            <li>Compared logistic regression with gradient boosting on time-ordered folds. Gradient boosting won all five.</li>
-            <li>Joined hourly NOAA weather to 4.4 million flights across time zones and daylight saving time.</li>
-            <li>Served the model through a FastAPI endpoint in Docker, with pytest tests run on every push.</li>
-          </ul>
-          <p class="stack">Python, SQL, DuckDB, pandas, scikit-learn, FastAPI, Docker, pytest</p>
-          <p><a href="https://github.com/owenwikel/Flight-Delay-Analytics-Pipeline">Flight Delay code on GitHub</a></p>
-        </div>
-        <figure class="bars">
-          <p class="figure-title">Flights that landed late</p>
-          <dl>
-            <div><dt>The 10% the model flagged as riskiest</dt><dd><span class="bar flagged" style="width:52.2%"></span>52%</dd></div>
-            <div><dt>All flights</dt><dd><span class="bar" style="width:26.3%"></span>26%</dd></div>
-          </dl>
-          <figcaption>June and July 2026: 1.2 million flights the model never trained on, scored once.</figcaption>
-        </figure>
       </article>
 
-      <article class="project" id="damage-triage">
-        <div class="project-text">
-          <h3>Damage Triage</h3>
-          <p>Compares satellite images from before and after a disaster, then ranks which buildings a person should inspect.</p>
-          <ul>
-            <li>Trained an ensemble of three ResNet-18 models on the xBD dataset.</li>
-            <li>Cut missed damage from 44% to 27% with a person checking 20% of buildings. Checking at random gets to 35%.</li>
-            <li>Committed the test protocol before opening the test set, then ran the test once.</li>
-            <li>Measured label noise and reported bootstrap confidence intervals for each disaster.</li>
-          </ul>
-          <p class="stack">Python, PyTorch, ResNet-18</p>
-          <p><a href="https://github.com/owenwikel/damage-triage">Damage Triage code and full results on GitHub</a></p>
-        </div>
-        <figure class="satellite">
-          <div class="pair">
-            <div><img src="images/palu-before.jpg" loading="lazy" width="524" height="524" alt="Satellite image of warehouses and dense housing in Palu before the 2018 tsunami"><span>Before</span></div>
-            <div><img src="images/palu-after.jpg" loading="lazy" width="524" height="524" alt="The same area after the tsunami, with each building outlined in the color of the model's damage prediction"><span>After, with predictions</span></div>
-          </div>
-          <ul class="key">
-            <li><span class="swatch none"></span>No damage</li>
-            <li><span class="swatch major"></span>Major damage</li>
-            <li><span class="swatch destroyed"></span>Destroyed</li>
-            <li><span class="swatch review"></span>Send to a person</li>
-          </ul>
-          <figcaption>Palu, Indonesia, 2018. Development example, not from the final test. Imagery from the <a href="https://xview2.org">xBD dataset</a>.</figcaption>
-        </figure>
-      </article>
-
-      <div class="project-pair">
+      <div class="project-pair reveal">
         <article id="placecast">
           <h3>PlaceCast</h3>
           <p>Places real buildings on a live 3D map from phone photos taken at several angles. Built by a team of two in 48 hours at VTHacks 14.</p>
@@ -257,6 +257,7 @@
           <p class="stack">React, TypeScript, Google Maps API, Docker</p>
           <p><a href="https://github.com/soumiksaha2026S/RealTerminal">RealTerminal code on GitHub</a></p>
         </article>
+
       </div>
     </section>
 
@@ -264,7 +265,7 @@
     <section id="experience" class="wrap">
       <h2>Experience</h2>
 
-      <article class="role">
+      <article class="role reveal">
         <p class="dates">Nov 2026 to present</p>
         <div>
           <h3>Undergraduate Researcher, Virginia Tech University Libraries</h3>
@@ -272,15 +273,15 @@
         </div>
       </article>
 
-      <article class="role">
+      <article class="role reveal">
         <p class="dates">Nov 2026 to present</p>
         <div>
           <h3>Software Subteam, AutoBoat at Virginia Tech</h3>
-          <p>Evaluated the autonomous boat's buoy detector on 46 images I labeled by hand. Lowering the confidence threshold raised recall from 64% to 76%.</p>
+          <p>Evaluated the autonomous boat&#39;s buoy detector on 46 images I labeled by hand. Lowering the confidence threshold raised recall from 64% to 76%.</p>
         </div>
       </article>
 
-      <article class="role">
+      <article class="role reveal">
         <p class="dates">Feb 2026 to present</p>
         <div>
           <h3>Member, Google Developer Group at Virginia Tech</h3>
@@ -288,11 +289,11 @@
         </div>
       </article>
 
-      <article class="role">
+      <article class="role reveal">
         <p class="dates">Expected May 2028</p>
         <div>
           <h3>B.S. Computational Modeling and Data Analytics, Virginia Tech</h3>
-          <p>Minors in statistics and mathematics. 3.88 GPA, Dean's List in Fall 2025 and Spring 2026.</p>
+          <p>Minors in statistics and mathematics. 3.88 GPA, Dean&#39;s List in Fall 2025 and Spring 2026.</p>
         </div>
       </article>
     </section>
@@ -305,7 +306,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 
 </html>
