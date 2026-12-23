@@ -14,6 +14,16 @@ document.querySelectorAll(".reveal").forEach((element) => {
   onView(element, () => element.classList.add("seen"), 0.08);
 });
 
+// The campus map fades out, and drifts a little, as the visitor scrolls.
+const campus = document.querySelector(".campus");
+function fadeCampus() {
+  const progress = Math.min(scrollY / (campus.offsetHeight * 0.5), 1);
+  campus.style.opacity = 1 - progress;
+  if (!still) campus.style.transform = `translateY(${scrollY * 0.3}px)`;
+}
+addEventListener("scroll", fadeCampus, { passive: true });
+fadeCampus();
+
 // Damage Triage figure: how many of 100 damaged buildings are still missed.
 // Model numbers: damage-triage/docs/test_results.md, both test disasters, rounded.
 // Random review at rate r leaves 44.1% * (1 - r) missed.
