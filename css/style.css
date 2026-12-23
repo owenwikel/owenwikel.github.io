@@ -46,6 +46,16 @@ a:hover { text-decoration-thickness: 2px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--ground); padding: .5rem 1rem; z-index: 1; }
 
+/* Campus map behind the intro. js/main.js fades it out on scroll. */
+.campus {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(56rem, 115vh);
+  background: url("../images/campus.svg") 50% 42% / cover no-repeat;
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
 /* Header */
 .site-header { padding-block: 1.75rem; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
@@ -170,7 +180,8 @@ article h3 + p { margin-top: .75rem; }
 
 /* Footer */
 footer { background: var(--panel); padding-block: 3.5rem; margin-top: 2rem; }
-footer a { color: inherit; margin-right: 1.25rem; }
+footer a { color: inherit; }
+.credit { font-size: .9375rem; color: var(--ink-soft); }
 .footer-lead { font-size: clamp(1.375rem, 3vw, 2rem); font-weight: 700; line-height: 1.3; margin-bottom: 1rem; overflow-wrap: anywhere; }
 
 /* Motion. Everything is visible without JavaScript. */
@@ -179,12 +190,14 @@ footer a { color: inherit; margin-right: 1.25rem; }
   .js .intro { animation-delay: .12s; }
   .js .actions { animation-delay: .24s; }
   .js .portrait { animation: wipe 1.1s var(--ease) .1s both; }
+  .js .campus { animation: appear 1.8s .2s backwards; }
   .js .reveal { opacity: 0; transform: translateY(1.5rem); transition: opacity .7s, transform .7s var(--ease); }
   .js .reveal.seen { opacity: 1; transform: none; }
   .js .bar { transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease) .35s; }
   .js .seen .bar { transform: none; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes appear { from { opacity: 0; } }
 @keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 
 @media (max-width: 56rem) {
@@ -197,6 +210,7 @@ footer a { color: inherit; margin-right: 1.25rem; }
 @media (max-width: 36rem) {
   body { font-size: 1.0625rem; }
   nav { column-gap: 1.25rem; }
+  .actions { column-gap: 1.1rem; }
   .intro { font-size: 1.1875rem; }
   .triage, .bars { padding: 1.1rem; }
   .role { grid-template-columns: 1fr; }
