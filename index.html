@@ -1,78 +1,311 @@
 <!DOCTYPE html>
-<!-- This page is adapted from w3schools "How to make a link tree website https://www.w3schools.com/howto/howto_website_create_linktree.asp" -->
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Add your name below -->
-  <title>Owen Wikel</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owen Wikel | Machine learning and software</title>
+  <meta name="description" content="Owen Wikel is a Virginia Tech student who builds and evaluates machine learning systems. Projects, experience and resume.">
+  <link rel="canonical" href="https://owenwikel.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Owen Wikel">
+  <meta property="og:description" content="Machine learning projects, experience and resume.">
+  <meta property="og:url" content="https://owenwikel.github.io/">
+  <meta property="og:image" content="https://owenwikel.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
-<body class="main-text-color">
-  <!-- Content container. Everything except footer goes here -->
-  <div class="container">
-    <div class="image-container">
-      <img src="images/owen.jpg" alt="Owen Wikel, a young man with curly brown hair, wearing a light gray plaid suit, white shirt, and navy tie against a white background">
-    </div>
-    <div class="intro">
-      I'm <span class="name"><strong>Owen Wikel</strong></span>, a Virginia Tech student building toward a career in machine learning engineering.
-    </div>
-    <div class="section-header">
-      <h1>My work</h1>
-    </div>
-    <div class="links-container">
-      <div class="button toggle">Blog post</div>
-      <div class="slidedown">
-        <div class="description">
-          <h2>TENET is not a puzzle, it's a palindrome</h2>
-          <p>Stop trying to solve TENET. Nolan built a palindrome you're meant to feel, not decode.</p>
-          <a href="https://medium.com/@wikelog/tenet-is-not-a-puzzle-its-a-palindrome-ac95e1e10aab" class="external-link" target="_blank">Read</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <a class="site-name" href="#main">Owen Wikel</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="Owen_Wikel_Resume.pdf">Resume</a>
+      <a href="https://github.com/owenwikel">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Intro -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1>I build models that know what a person should double-check.</h1>
+        <div class="intro">
+          <img src="images/owen.jpg" width="600" height="600" alt="Owen Wikel in a gray plaid suit and navy tie">
+          <p>I'm Owen, a Virginia Tech student in computational modeling and data analytics, graduating May 2028. I'm looking for a Summer 2027 internship in software or machine learning engineering.</p>
         </div>
+        <p class="actions">
+          <a class="button" href="mailto:wikelogw@gmail.com">Email me</a>
+          <a href="Owen_Wikel_Resume.pdf">Read my resume</a>
+          <a href="https://www.linkedin.com/in/owenwikel">LinkedIn</a>
+        </p>
       </div>
 
-      <div class="button toggle">Video</div>
-      <div class="slidedown">
-        <div class="description">
-          <h2>From Plain to Polished: Better R Plots with ggplot2</h2>
-          <p>Turn a plain R plot into a clean, readable chart with ggplot2, one step at a time.</p>
-          <a href="https://www.youtube.com/watch?v=57wnioO8MyY" class="external-link" target="_blank">Watch</a>
+      <!-- Interactive figure. Counts come from damage-triage/docs/test_results.md -->
+      <figure class="triage" id="triage">
+        <p class="triage-title">Out of every 100 damaged buildings, how many get missed?</p>
+        <svg viewBox="0 0 530 520" role="img" aria-labelledby="triage-result">
+          <g>
+            <path class="missed" data-rank="12" d="M17 28h13v-10h19v30h-32z"/>
+            <path d="M61 17h33v31h-33z"/>
+            <path d="M109 18h37v30h-37z"/>
+            <path class="missed" data-rank="15" d="M154 19h26v29h-26z"/>
+            <path d="M229 18h26v30h-26z"/>
+            <path class="missed" data-rank="17" d="M273 20h34v28h-34z"/>
+            <path d="M320 26h34v22h-34z"/>
+            <path d="M389 26h25v22h-25z"/>
+            <path class="missed" data-rank="26" d="M437 26h34v13h-19v9h-15z"/>
+            <path d="M481 17h32v31h-32z"/>
+            <path d="M17 56h35v26h-35z"/>
+            <path class="missed" data-rank="24" d="M62 59h32v32h-32z"/>
+            <path d="M108 57h36v16h-20v10h-16z"/>
+            <path d="M156 64h10v-8h15v23h-25z"/>
+            <path class="missed" data-rank="10" d="M227 56h26v26h-26z"/>
+            <path class="missed" data-rank="22" d="M271 57h35v22h-35z"/>
+            <path class="caught" data-rank="35" d="M321 69h13v-10h19v28h-32z"/>
+            <path d="M393 57h26v19h-14v12h-12z"/>
+            <path class="missed" data-rank="1" d="M436 58h30v23h-30z"/>
+            <path d="M481 57h31v23h-31z"/>
+            <path d="M17 140h10v-8h15v22h-25z"/>
+            <path class="missed" data-rank="25" d="M64 122h27v32h-27z"/>
+            <path d="M107 124h32v30h-32z"/>
+            <path d="M155 122h31v32h-31z"/>
+            <path d="M225 126h31v28h-31z"/>
+            <path class="missed" data-rank="7" d="M272 123h29v31h-29z"/>
+            <path d="M319 130h28v24h-28z"/>
+            <path d="M389 138h10v-8h15v24h-25z"/>
+            <path d="M438 132h29v13h-16v9h-13z"/>
+            <path d="M480 126h29v28h-29z"/>
+            <path class="caught" data-rank="43" d="M18 163h26v25h-26z"/>
+            <path class="caught" data-rank="32" d="M62 175h14v-9h20v27h-34z"/>
+            <path d="M109 166h27v31h-27z"/>
+            <path class="caught" data-rank="44" d="M157 163h31v14h-17v10h-14z"/>
+            <path class="missed" data-rank="4" d="M225 163h28v31h-28z"/>
+            <path d="M274 174h14v-11h22v32h-36z"/>
+            <path d="M316 165h32v31h-32z"/>
+            <path d="M388 166h26v14h-14v9h-12z"/>
+            <path d="M436 175h11v-10h17v28h-28z"/>
+            <path d="M481 162h29v30h-29z"/>
+            <path d="M18 231h28v29h-28z"/>
+            <path d="M61 235h29v25h-29z"/>
+            <path d="M109 243h10v-9h16v26h-26z"/>
+            <path class="caught" data-rank="36" d="M152 238h28v22h-28z"/>
+            <path d="M228 233h29v27h-29z"/>
+            <path d="M271 242h10v-9h16v27h-26z"/>
+            <path d="M321 228h30v32h-30z"/>
+            <path d="M388 246h14v-8h20v22h-34z"/>
+            <path class="missed" data-rank="14" d="M434 234h30v26h-30z"/>
+            <path d="M480 239h14v-11h20v32h-34z"/>
+            <path d="M16 269h26v26h-26z"/>
+            <path class="missed" data-rank="19" d="M64 270h26v29h-26z"/>
+            <path class="missed" data-rank="8" d="M108 270h36v24h-36z"/>
+            <path d="M152 271h35v29h-35z"/>
+            <path d="M224 283h13v-11h19v31h-32z"/>
+            <path class="caught" data-rank="37" d="M270 272h31v31h-31z"/>
+            <path d="M321 268h26v14h-14v9h-12z"/>
+            <path class="caught" data-rank="38" d="M391 281h12v-9h19v27h-31z"/>
+            <path class="caught" data-rank="28" d="M438 268h32v29h-32z"/>
+            <path class="caught" data-rank="40" d="M480 271h29v31h-29z"/>
+            <path class="caught" data-rank="33" d="M17 351h11v-8h17v23h-28z"/>
+            <path d="M62 344h29v13h-16v9h-13z"/>
+            <path class="missed" data-rank="23" d="M110 334h27v32h-27z"/>
+            <path class="missed" data-rank="6" d="M154 350h13v-8h20v24h-33z"/>
+            <path class="missed" data-rank="11" d="M226 350h13v-9h19v25h-32z"/>
+            <path d="M271 349h14v-9h21v26h-35z"/>
+            <path class="missed" data-rank="18" d="M317 350h15v-9h22v25h-37z"/>
+            <path class="missed" data-rank="3" d="M390 335h28v31h-28z"/>
+            <path class="missed" data-rank="9" d="M437 342h27v14h-15v10h-12z"/>
+            <path class="missed" data-rank="2" d="M482 343h25v23h-25z"/>
+            <path d="M17 376h26v29h-26z"/>
+            <path class="caught" data-rank="39" d="M65 388h12v-10h19v28h-31z"/>
+            <path class="missed" data-rank="21" d="M111 387h14v-9h21v27h-35z"/>
+            <path class="missed" data-rank="5" d="M152 376h30v23h-30z"/>
+            <path d="M228 376h35v16h-19v10h-16z"/>
+            <path d="M270 386h14v-11h21v31h-35z"/>
+            <path d="M316 376h32v25h-32z"/>
+            <path class="missed" data-rank="13" d="M388 382h15v-8h22v24h-37z"/>
+            <path d="M438 376h26v32h-26z"/>
+            <path class="caught" data-rank="42" d="M481 377h35v15h-19v10h-16z"/>
+            <path d="M17 450h27v22h-27z"/>
+            <path class="caught" data-rank="30" d="M62 447h27v15h-15v10h-12z"/>
+            <path d="M110 442h33v30h-33z"/>
+            <path d="M152 456h12v-9h19v25h-31z"/>
+            <path class="missed" data-rank="27" d="M225 454h14v-10h22v28h-36z"/>
+            <path d="M275 447h32v25h-32z"/>
+            <path d="M320 442h31v18h-17v12h-14z"/>
+            <path class="caught" data-rank="41" d="M393 445h32v27h-32z"/>
+            <path d="M439 440h26v32h-26z"/>
+            <path d="M483 447h28v25h-28z"/>
+            <path d="M16 482h29v30h-29z"/>
+            <path class="missed" data-rank="16" d="M60 490h12v-10h18v30h-30z"/>
+            <path class="caught" data-rank="29" d="M109 492h12v-10h18v30h-30z"/>
+            <path d="M152 483h25v25h-25z"/>
+            <path class="caught" data-rank="34" d="M226 491h11v-10h16v30h-27z"/>
+            <path d="M275 494h11v-10h16v30h-27z"/>
+            <path class="caught" data-rank="31" d="M321 480h32v31h-32z"/>
+            <path d="M392 482h32v30h-32z"/>
+            <path class="missed" data-rank="20" d="M438 482h33v18h-18v12h-15z"/>
+            <path d="M484 481h35v17h-19v11h-16z"/>
+          </g>
+        </svg>
+        <p class="triage-result" id="triage-result" aria-live="polite"><strong>27 missed</strong> when a person checks 20% of buildings, starting with the model's shakiest “no damage” calls.</p>
+        <ul class="key">
+          <li><span class="swatch"></span>Found by the model</li>
+          <li><span class="swatch caught"></span>Caught by a person</li>
+          <li><span class="swatch missed"></span>Missed</li>
+        </ul>
+        <form class="controls">
+          <fieldset>
+            <legend>Buildings a person checks</legend>
+            <label><input type="radio" name="rate" value="0"><span>None</span></label>
+            <label><input type="radio" name="rate" value="10"><span>10%</span></label>
+            <label><input type="radio" name="rate" value="20" checked><span>20%</span></label>
+            <label><input type="radio" name="rate" value="30"><span>30%</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Who picks them</legend>
+            <label><input type="radio" name="picker" value="model" checked><span>The model</span></label>
+            <label><input type="radio" name="picker" value="random"><span>Chance</span></label>
+          </fieldset>
+        </form>
+        <figcaption>Results from <a href="#damage-triage">Damage Triage</a> on two disasters held out from training. The street layout is illustrative.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+
+      <article class="project" id="flight-delay">
+        <div class="project-text">
+          <h3>Flight Delay Analytics Pipeline</h3>
+          <p>Predicts whether a U.S. flight will land more than 15 minutes late, using only what is known before departure.</p>
+          <ul>
+            <li>Loaded 7 million flights into a DuckDB star schema and wrote the SQL behind delay rates by airline, season and route.</li>
+            <li>Compared logistic regression with gradient boosting on time-ordered folds. Gradient boosting won all five.</li>
+            <li>Joined hourly NOAA weather to 4.4 million flights across time zones and daylight saving time.</li>
+            <li>Served the model through a FastAPI endpoint in Docker, with pytest tests run on every push.</li>
+          </ul>
+          <p class="stack">Python, SQL, DuckDB, pandas, scikit-learn, FastAPI, Docker, pytest</p>
+          <p><a href="https://github.com/owenwikel/Flight-Delay-Analytics-Pipeline">Flight Delay code on GitHub</a></p>
         </div>
-      </div>
+        <figure class="bars">
+          <p class="figure-title">Flights that landed late</p>
+          <dl>
+            <div><dt>The 10% the model flagged as riskiest</dt><dd><span class="bar flagged" style="width:52.2%"></span>52%</dd></div>
+            <div><dt>All flights</dt><dd><span class="bar" style="width:26.3%"></span>26%</dd></div>
+          </dl>
+          <figcaption>June and July 2026: 1.2 million flights the model never trained on, scored once.</figcaption>
+        </figure>
+      </article>
 
-      <div class="button toggle">Podcast</div>
-      <div class="slidedown">
-        <div class="description">
-          <h2>The Truman Show Saw Social Media Coming</h2>
-          <p>A 1998 film about a man who doesn't know he's on camera predicted the lives we post online.</p>
-          <a href="https://soundcloud.com/vtwikel/engl-3844-crabs-podcast-final" class="external-link" target="_blank">Listen</a>
+      <article class="project" id="damage-triage">
+        <div class="project-text">
+          <h3>Damage Triage</h3>
+          <p>Compares satellite images from before and after a disaster, then ranks which buildings a person should inspect.</p>
+          <ul>
+            <li>Trained an ensemble of three ResNet-18 models on the xBD dataset.</li>
+            <li>Cut missed damage from 44% to 27% with a person checking 20% of buildings. Checking at random gets to 35%.</li>
+            <li>Committed the test protocol before opening the test set, then ran the test once.</li>
+            <li>Measured label noise and reported bootstrap confidence intervals for each disaster.</li>
+          </ul>
+          <p class="stack">Python, PyTorch, ResNet-18</p>
+          <p><a href="https://github.com/owenwikel/damage-triage">Damage Triage code and full results on GitHub</a></p>
         </div>
+        <figure class="satellite">
+          <div class="pair">
+            <div><img src="images/palu-before.jpg" loading="lazy" width="524" height="524" alt="Satellite image of warehouses and dense housing in Palu before the 2018 tsunami"><span>Before</span></div>
+            <div><img src="images/palu-after.jpg" loading="lazy" width="524" height="524" alt="The same area after the tsunami, with each building outlined in the color of the model's damage prediction"><span>After, with predictions</span></div>
+          </div>
+          <ul class="key">
+            <li><span class="swatch none"></span>No damage</li>
+            <li><span class="swatch major"></span>Major damage</li>
+            <li><span class="swatch destroyed"></span>Destroyed</li>
+            <li><span class="swatch review"></span>Send to a person</li>
+          </ul>
+          <figcaption>Palu, Indonesia, 2018. Development example, not from the final test. Imagery from the <a href="https://xview2.org">xBD dataset</a>.</figcaption>
+        </figure>
+      </article>
+
+      <div class="project-pair">
+        <article id="placecast">
+          <h3>PlaceCast</h3>
+          <p>Places real buildings on a live 3D map from phone photos taken at several angles. Built by a team of two in 48 hours at VTHacks 14.</p>
+          <ul>
+            <li>Led the machine learning and geometry.</li>
+            <li>Designed a confidence check, trained on 1,680 runs across 20 buildings, that sends uncertain results to a person. That idea grew into Damage Triage.</li>
+            <li>Found and fixed three bugs that silently corrupted building outlines from OpenStreetMap.</li>
+          </ul>
+          <p class="stack">Python, PyTorch, scikit-learn, Grounding DINO, SAM 2, OpenStreetMap</p>
+        </article>
+
+        <article id="realterminal">
+          <h3>RealTerminal</h3>
+          <p>Maps the U.S. housing market so you can compare areas side by side. Co-created with Soumik Saha, who built the backend.</p>
+          <ul>
+            <li>Led product design and the map frontend: heatmaps, rankings and comparisons.</li>
+            <li>Integrated outside data sources, such as Zillow listings, with the backend.</li>
+            <li>Helped containerize the app with Docker.</li>
+          </ul>
+          <p class="stack">React, TypeScript, Google Maps API, Docker</p>
+          <p><a href="https://github.com/soumiksaha2026S/RealTerminal">RealTerminal code on GitHub</a></p>
+        </article>
       </div>
-    </div>
+    </section>
 
-    <div class="section-header">
-      <h1>About me</h1>
-    </div>
+    <!-- Experience -->
+    <section id="experience" class="wrap">
+      <h2>Experience</h2>
 
-    <div class="links-container">
-      <a href="https://www.linkedin.com/in/owenwikel" class="button" target="_blank">LinkedIn</a>
-    </div>
+      <article class="role">
+        <p class="dates">Nov 2026 to present</p>
+        <div>
+          <h3>Undergraduate Researcher, Virginia Tech University Libraries</h3>
+          <p>Evaluated a vision-language model (Qwen2.5-VL-7B) on multiple-choice image tasks. Reordering the answer options separated its bias toward a position from its bias toward a letter.</p>
+        </div>
+      </article>
 
-    <div class="links-container">
-      <a href="Owen_Wikel_Resume.pdf" class="button" target="_blank">Resume</a>
-    </div>
+      <article class="role">
+        <p class="dates">Nov 2026 to present</p>
+        <div>
+          <h3>Software Subteam, AutoBoat at Virginia Tech</h3>
+          <p>Evaluated the autonomous boat's buoy detector on 46 images I labeled by hand. Lowering the confidence threshold raised recall from 64% to 76%.</p>
+        </div>
+      </article>
 
-  </div>
-  <div class="footer">
-    <p>©  Owen Wikel, 2026. Based on a design by <a
-        href="https://www.w3schools.com/howto/howto_website_create_linktree.asp" target="_blank">w3schools</a>. Background photo via <a href="https://pixabay.com/service/license-summary/" target="_blank">Pixabay</a>.
-    </p>
-  </div>
-  <script type="text/javascript" src="slider.js"></script>
+      <article class="role">
+        <p class="dates">Feb 2026 to present</p>
+        <div>
+          <h3>Member, Google Developer Group at Virginia Tech</h3>
+          <p>Competed in hackathons and built community projects with other students.</p>
+        </div>
+      </article>
+
+      <article class="role">
+        <p class="dates">Expected May 2028</p>
+        <div>
+          <h3>B.S. Computational Modeling and Data Analytics, Virginia Tech</h3>
+          <p>Minors in statistics and mathematics. 3.88 GPA, Dean's List in Fall 2025 and Spring 2026.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="footer-lead">Hiring for Summer 2027? <a href="mailto:wikelogw@gmail.com">wikelogw@gmail.com</a></p>
+      <p><a href="https://github.com/owenwikel">GitHub</a> <a href="https://www.linkedin.com/in/owenwikel">LinkedIn</a> <a href="Owen_Wikel_Resume.pdf">Resume</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 
 </html>
